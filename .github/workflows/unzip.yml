@@ -1,0 +1,24 @@
+name: Unzip project
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Unzip and commit
+        run: |
+          set -e
+          unzip -q "AI_Action_Director_Kit_Hub_v1.0.zip" -d /tmp/kit
+          README=$(find /tmp/kit -name README.md -not -path '*/__MACOSX/*' | awk '{print length, $0}' | sort -n | head -n1 | cut -d' ' -f2-)
+          test -n "$README"
+          SRC=$(dirname "$README")
+          echo "Files: $(find "$SRC" -type f | wc -l)"
+          cp -a "$SRC"/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unzip project v1.0"
+          git push
