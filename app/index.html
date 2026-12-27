@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Action Director Kit Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c30;--line:#2a3855;--muted:#9eabc2;--text:#f3f6fc;--accent:#78a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1a2c50 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:28px 18px 60px}.hero{padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#182641,#11192b)}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 10px}.sub,.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}label{display:block;font-weight:650;margin:12px 0 6px}
+input,textarea,select{width:100%;background:#0c1425;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:11px;font:inherit}
+textarea{min-height:95px;resize:vertical}.skills{display:grid;grid-template-columns:1fr 1fr;gap:8px}.skill{display:flex;gap:8px;align-items:flex-start;background:#0e1729;border:1px solid var(--line);padding:9px;border-radius:10px;font-size:14px}.skill input{width:auto;margin-top:4px}
+button{background:var(--accent);color:#071225;border:0;border-radius:10px;padding:12px 17px;font-weight:800;cursor:pointer;margin-top:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080e1b;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:180px}
+.status{font-size:12px;color:#ffd98a}.wide{grid-column:1/-1}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.skills{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<section class="hero">
+<div class="muted">MODULAR CINEMATIC PROMPT SYSTEM · FOUNDATION 1.0</div>
+<h1>AI ACTION DIRECTOR KIT HUB</h1>
+<p class="sub">Skill Library · Master Director Engine · Prompt Generator</p>
+<p>This offline prototype organizes a production brief. It does not connect to Seedance or generate video.</p>
+</section>
+<div class="layout">
+<section class="panel">
+<h2>Production brief</h2>
+<label>Scene premise</label><textarea id="premise" placeholder="Describe the scene and dramatic objective..."></textarea>
+<label>Duration (seconds)</label><input id="duration" type="number" min="1" value="10">
+<label>Aspect ratio</label><select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:3</option><option>2.39:1</option></select>
+<label>Characters and reference locks</label><textarea id="refs" placeholder="List characters and @image assignments. State what must remain locked."></textarea>
+<label>Location / time / weather</label><textarea id="location" placeholder="Location, layout, time, weather and continuity landmarks..."></textarea>
+<label>Dialogue language</label><input id="language" value="None unless requested">
+</section>
+<section class="panel">
+<h2>Select skill modules</h2>
+<p class="muted">Choose only the modules needed for this scene.</p>
+<div class="skills" id="skills">
+<label class="skill"><input type="checkbox" value="Continuous Chained Combat Combo">Continuous Chained Combat Combo</label>
+<label class="skill"><input type="checkbox" value="Camera Control">Camera Control</label>
+<label class="skill"><input type="checkbox" value="Beautiful Visual Skill">Beautiful Visual Skill</label>
+<label class="skill"><input type="checkbox" value="Muay Thai Hybrid Combat">Muay Thai Hybrid Combat</label>
+<label class="skill"><input type="checkbox" value="Jedi Skill">Jedi Skill</label>
+<label class="skill"><input type="checkbox" value="Green Psychokinesis">Green Psychokinesis</label>
+<label class="skill"><input type="checkbox" value="Mercury Skill">Mercury Skill</label>
+<label class="skill"><input type="checkbox" value="Crystal Aqua Water Combat">Crystal Aqua Water Combat</label>
+<label class="skill"><input type="checkbox" value="Snowstorm Martial Concept">Snowstorm Martial Concept</label>
+<label class="skill"><input type="checkbox" value="Metal Wings">Metal Wings</label>
+<label class="skill"><input type="checkbox" value="Sword-Leg Combat">Sword-Leg Combat</label>
+<label class="skill"><input type="checkbox" value="Electricity Control">Electricity Control</label>
+<label class="skill"><input type="checkbox" value="Fresh Flesh Fibers Weapon Skill">Fresh Flesh Fibers Weapon Skill</label>
+<label class="skill"><input type="checkbox" value="Black Living Slime Skill">Black Living Slime Skill</label>
+</div>
+<label>Must include</label><textarea id="include" placeholder="Specific action beats, visual details, dialogue, sound..."></textarea>
+<label>Must avoid</label><textarea id="avoid" placeholder="Extra characters, wrong colors, slow motion, vertical crop..."></textarea>
+<button id="build">Build production brief</button>
+<button id="copy" style="background:#263955;color:white">Copy brief</button>
+</section>
+<section class="panel wide">
+<h2>Generated director brief</h2>
+<div class="status">Foundation tool: this creates a structured brief, not a finished prompt and not a video.</div>
+<pre id="output">Complete the brief and select Build production brief.</pre>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function build(){
+ const skills=[...document.querySelectorAll('#skills input:checked')].map(x=>x.value);
+ const premise=$('premise').value.trim()||'[Scene premise required]';
+ const dur=$('duration').value||'10';
+ const ratio=$('ratio').value;
+ const refs=$('refs').value.trim()||'No reference assignments supplied.';
+ const loc=$('location').value.trim()||'Design a coherent location and lock its geography for the full clip.';
+ const inc=$('include').value.trim()||'No additional required beats supplied.';
+ const avoid=$('avoid').value.trim()||'No additional exclusions supplied.';
+ const text=`AI ACTION DIRECTOR — PRODUCTION BRIEF
+TARGET: Seedance 2.0 Fast
+DURATION: Exactly ${dur} seconds
+ASPECT RATIO: ${ratio}
+
+1. DIRECTORIAL PREMISE
+${premise}
+
+2. REFERENCE AND CHARACTER LOCKS
+${refs}
+Preserve all assigned identities and do not add unrequested characters or props.
+
+3. LOCATION LOCK
+${loc}
+Maintain geography, landmarks, screen direction and continuity.
+
+4. SELECTED SKILL MODULES
+${skills.length?skills.map((s,i)=>`${i+1}. ${s}`).join('\n'):'No specialist modules selected.'}
+Apply each module only within its responsibility. Resolve conflicts in favor of explicit user instructions and reference locks.
+
+5. REQUIRED CONTENT
+${inc}
+
+6. NEGATIVE CONSTRAINTS
+${avoid}
+
+7. PROMPT GENERATION REQUIREMENTS
+Write the final generation prompt in detailed, copy-ready English. Use concrete observable actions, physical mechanics, camera behavior, lighting, sound and continuity rules. Include a complete timeline covering all ${dur} seconds. For combat, use TARGET → ACTION → IMPACT / INTERACTION OR NEAR-MISS → REACTION → NEXT ACTION. Do not use vague placeholders or compress essential details.
+
+8. QUALITY GATE
+Verify duration, aspect ratio, reference locks, skill ownership, physical continuity, camera geography, full timeline and all negative constraints before delivery.`;
+ $('output').textContent=text;
+}
+$('build').addEventListener('click',build);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('output').textContent);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy brief',1300)}catch(e){$('copy').textContent='Select and copy text'}});
+</script></body></html>

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Action Director Prompt Brief",
+  "type": "object",
+  "required": [
+    "duration_seconds",
+    "aspect_ratio",
+    "premise",
+    "selected_skills"
+  ],
+  "properties": {
+    "duration_seconds": {
+      "type": "number",
+      "minimum": 1
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "enum": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "2.39:1"
+      ]
+    },
+    "premise": {
+      "type": "string"
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reference_locks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "location": {
+      "type": "string"
+    },
+    "time_weather": {
+      "type": "string"
+    },
+    "selected_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dialogue_language": {
+      "type": "string"
+    },
+    "must_include": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "must_avoid": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

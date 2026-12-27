@@ -1,0 +1,92 @@
+{
+  "project": "AI ACTION DIRECTOR KIT HUB",
+  "version": "1.0.0",
+  "target": "Seedance 2.0 Fast",
+  "skills": [
+    {
+      "id": "continuous_chained_combat_combo",
+      "name": "Continuous Chained Combat Combo",
+      "file": "skills/continuous-chained-combat-combo.md",
+      "status": "partial"
+    },
+    {
+      "id": "camera_control",
+      "name": "Camera Control",
+      "file": "skills/camera-control.md",
+      "status": "partial"
+    },
+    {
+      "id": "beautiful_visual",
+      "name": "Beautiful Visual Skill",
+      "file": "skills/beautiful-visual-skill.md",
+      "status": "partial",
+      "historical_source": "171-page PDF recorded; not imported"
+    },
+    {
+      "id": "muay_thai_hybrid",
+      "name": "Muay Thai Hybrid Combat",
+      "file": "skills/muay-thai-hybrid.md",
+      "status": "documented_from_context"
+    },
+    {
+      "id": "jedi_skill",
+      "name": "Jedi Skill",
+      "file": "skills/jedi-skill.md",
+      "status": "documented_from_context"
+    },
+    {
+      "id": "green_psychokinesis",
+      "name": "Green Psychokinesis",
+      "file": "skills/green-psychokinesis.md",
+      "status": "partial"
+    },
+    {
+      "id": "mercury_skill",
+      "name": "Mercury Skill",
+      "file": "skills/mercury-skill.md",
+      "status": "documented_from_context"
+    },
+    {
+      "id": "crystal_aqua_water_combat",
+      "name": "Crystal Aqua Water Combat",
+      "file": "skills/crystal-aqua-water-combat.md",
+      "status": "partial"
+    },
+    {
+      "id": "snowstorm_martial",
+      "name": "Snowstorm Martial Concept",
+      "file": "skills/snowstorm-martial-concept.md",
+      "status": "partial"
+    },
+    {
+      "id": "metal_wings",
+      "name": "Metal Wings",
+      "file": "skills/metal-wings.md",
+      "status": "partial"
+    },
+    {
+      "id": "sword_leg_combat",
+      "name": "Sword-Leg Combat",
+      "file": "skills/sword-leg-combat.md",
+      "status": "partial"
+    },
+    {
+      "id": "electricity_control",
+      "name": "Electricity Control",
+      "file": "skills/electricity-control.md",
+      "status": "name_only"
+    },
+    {
+      "id": "fresh_flesh_fibers_weapon",
+      "name": "Fresh Flesh Fibers Weapon Skill",
+      "file": "skills/fresh-flesh-fibers-weapon.md",
+      "status": "name_only"
+    },
+    {
+      "id": "black_living_slime",
+      "name": "Black Living Slime Skill",
+      "file": "skills/black-living-slime.md",
+      "status": "name_only"
+    }
+  ]
+}
